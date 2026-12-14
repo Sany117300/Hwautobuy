@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +18,7 @@ jobs:
           V=$(curl -s 'https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%221.21.11%22%5D&loaders=%5B%22fabric%22%5D' | jq -r '.[0].version_number')
           sed -i "s/PUT_FABRIC_API_VERSION_FOR_1.21.11/$V/" gradle.properties
           gradle build
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: hwautobuy-jar
-          path: hwautobuy/build/libs/*.jar
+          tag_name: build-${{ github.run_number }}
+          files: hwautobuy/build/libs/hwautobuy-1.0.jar
