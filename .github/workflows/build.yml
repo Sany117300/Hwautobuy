@@ -21,4 +21,4 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          files: hwhelpert/build/libs/hwhelper-1.0.jar
+          files: hwautobuy/build/libs/hwautobuy-1.0.jar
